@@ -22,7 +22,6 @@
   margin: 0 0 0.25rem 0;
   font-size: 1.75rem;
   color: #1a1a1a;
-  font-family: 'Montserrat', sans-serif;
 }
 
 .admin-subtitle {
@@ -45,7 +44,6 @@
 
 .btn-signout:hover {
   background: #c0392b;
-  transform: translateY(-1px);
 }
 
 .admin-content {
@@ -69,12 +67,6 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  transition: all 0.3s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .stat-card-success {
@@ -103,7 +95,6 @@
   font-weight: bold;
   color: #1a1a1a;
   margin: 0;
-  font-family: 'Montserrat', sans-serif;
 }
 
 .admin-actions {
@@ -132,8 +123,6 @@
 
 .btn-primary:hover {
   background: #5568d3;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .btn-secondary {
@@ -144,11 +133,6 @@
 
 .btn-secondary:hover {
   background: #f8f9ff;
-  transform: translateY(-2px);
-}
-
-.btn-icon {
-  font-size: 1.1rem;
 }
 
 .recent-projects {
@@ -171,7 +155,6 @@
   margin: 0;
   font-size: 1.5rem;
   color: #1a1a1a;
-  font-family: 'Montserrat', sans-serif;
 }
 
 .link-view-all {
@@ -179,18 +162,12 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: color 0.3s ease;
-}
-
-.link-view-all:hover {
-  color: #5568d3;
 }
 
 .loading-state {
   text-align: center;
   padding: 3rem;
   color: #666;
-  font-size: 1.1rem;
 }
 
 .empty-state {
@@ -212,7 +189,6 @@
 .empty-state p {
   margin: 0 0 2rem 0;
   color: #666;
-  font-size: 1rem;
 }
 
 .projects-list {
@@ -228,12 +204,6 @@
   padding: 1.25rem;
   background: #f9fafb;
   border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-.project-item:hover {
-  background: #f0f2f5;
-  transform: translateX(4px);
 }
 
 .project-thumbnail {
@@ -286,7 +256,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .status-published {
@@ -317,15 +286,12 @@
   border-radius: 6px;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all 0.3s ease;
 }
 
 .btn-edit:hover {
   background: #5568d3;
-  transform: translateY(-1px);
 }
 
-/* Mobile responsive */
 @media (max-width: 768px) {
   .admin-header-content {
     flex-direction: column;

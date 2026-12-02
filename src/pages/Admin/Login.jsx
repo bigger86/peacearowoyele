@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
+import { SITE_NAME } from '../../config/site'
 import './Login.css'
 
 function Login() {
@@ -22,7 +23,7 @@ function Login() {
       setError(error.message)
       setLoading(false)
     } else {
-      navigate('/admin/gallery')
+      navigate('/admin/dashboard')
     }
   }
 
@@ -31,16 +32,12 @@ function Login() {
       <div className="login-container">
         <div className="login-header">
           <h1>Admin Login</h1>
-          <p>Peace Arowoyele Portfolio</p>
+          <p>{SITE_NAME} Portfolio</p>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="login-form">
-          {error && (
-            <div className="error-message">
-              {error}
-            </div>
-          )}
-          
+          {error && <div className="error-message">{error}</div>}
+
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input

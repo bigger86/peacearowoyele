@@ -16,13 +16,11 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Check active sessions and sets the user
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)
       setLoading(false)
     })
 
-    // Listen for changes on auth state (sign in, sign out, etc.)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null)
       setLoading(false)
@@ -33,10 +31,7 @@ export function AuthProvider({ children }) {
 
   const signIn = async (email, password) => {
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      })
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) throw error
       return { data, error: null }
     } catch (error) {
@@ -54,12 +49,7 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const value = {
-    user,
-    signIn,
-    signOut,
-    loading
-  }
+  const value = { user, signIn, signOut, loading }
 
   return (
     <AuthContext.Provider value={value}>

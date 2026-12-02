@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase'
 
 export function useProjectDetails(slug) {
   const [project, setProject] = useState(null)
-  const [images, setImages] = useState([])
+  const [conceptImages, setConceptImages] = useState([])
+  const [galleryImages, setGalleryImages] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
@@ -18,7 +19,6 @@ export function useProjectDetails(slug) {
       setLoading(true)
       setError(null)
 
-      // Fetch project
       const { data: projectData, error: projectError } = await supabase
         .from('projects')
         .select('*')
@@ -30,7 +30,6 @@ export function useProjectDetails(slug) {
 
       setProject(projectData)
 
-      // Fetch project images
       const { data: imagesData, error: imagesError } = await supabase
         .from('project_images')
         .select('*')
@@ -39,7 +38,9 @@ export function useProjectDetails(slug) {
 
       if (imagesError) throw imagesError
 
-      setImages(imagesData || [])
+      const images = imagesData || []
+      setConceptImages(images.filter(img => img.section === 'concept'))
+      setGalleryImages(images.filter(img => img.section !== 'concept'))
     } catch (error) {
       console.error('Error fetching project details:', error)
       setError(error.message)
@@ -48,5 +49,5 @@ export function useProjectDetails(slug) {
     }
   }
 
-  return { project, images, loading, error, refetch: fetchProjectDetails }
+  return { project, conceptImages, galleryImages, loading, error, refetch: fetchProjectDetails }
 }

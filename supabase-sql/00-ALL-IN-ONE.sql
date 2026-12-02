@@ -148,25 +148,34 @@ USING (is_active = true);
 -- ============================================
 -- 9. Create Admin Policies
 -- ============================================
-CREATE POLICY "Authenticated users can manage projects"
+-- Scoped to the owner's email only -- NOT every authenticated
+-- user. Supabase's anon key is public by design, so a policy of
+-- auth.role() = 'authenticated' would let anyone who signs up
+-- for this Supabase project manage (and delete) all content.
+CREATE POLICY "Owner can manage projects"
 ON projects FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
-CREATE POLICY "Authenticated users can manage project images"
+CREATE POLICY "Owner can manage project images"
 ON project_images FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
-CREATE POLICY "Authenticated users can manage tags"
+CREATE POLICY "Owner can manage tags"
 ON tags FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
-CREATE POLICY "Authenticated users can manage project tags"
+CREATE POLICY "Owner can manage project tags"
 ON project_tags FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
-CREATE POLICY "Authenticated users can manage testimonials"
+CREATE POLICY "Owner can manage testimonials"
 ON testimonials FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
 -- ============================================
 -- SETUP COMPLETE!
@@ -174,4 +183,10 @@ USING (auth.role() = 'authenticated');
 -- You can now:
 -- 1. Add projects through the admin panel
 -- 2. View published projects on your website
--- 3. Manage content when authenticated
+-- 3. Manage content when logged in as the owner account above
+--
+-- Also go to Supabase Dashboard -> Authentication -> Providers ->
+-- Email and disable "Allow new users to sign up" -- there's no
+-- signup UI in this app, but the Auth REST API is reachable
+-- directly with the public anon key, so disabling signups closes
+-- that path entirely.

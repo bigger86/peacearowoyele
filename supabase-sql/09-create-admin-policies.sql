@@ -1,31 +1,41 @@
 -- ============================================
 -- STEP 9: Create Admin Policies
 -- ============================================
--- These policies allow authenticated users (YOU) to manage content
--- You'll need to be logged in to add/edit/delete projects
+-- These policies allow the SITE OWNER (identified by email) to
+-- manage content. Deliberately NOT "any authenticated user" --
+-- the Supabase anon key is public by design, so scoping these to
+-- auth.role() = 'authenticated' would let anyone who can sign up
+-- for this Supabase project manage and delete all content.
 
--- Allow authenticated users to do EVERYTHING with projects
-CREATE POLICY "Authenticated users can manage projects"
+-- Allow the owner to do EVERYTHING with projects
+CREATE POLICY "Owner can manage projects"
 ON projects FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
--- Allow authenticated users to do EVERYTHING with project images
-CREATE POLICY "Authenticated users can manage project images"
+-- Allow the owner to do EVERYTHING with project images
+CREATE POLICY "Owner can manage project images"
 ON project_images FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
--- If you created tags tables, allow authenticated users to manage them
-CREATE POLICY "Authenticated users can manage tags"
+-- If you created tags tables, allow the owner to manage them
+CREATE POLICY "Owner can manage tags"
 ON tags FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
-CREATE POLICY "Authenticated users can manage project tags"
+CREATE POLICY "Owner can manage project tags"
 ON project_tags FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
--- If you created testimonials table, allow authenticated users to manage them
-CREATE POLICY "Authenticated users can manage testimonials"
+-- If you created testimonials table, allow the owner to manage them
+CREATE POLICY "Owner can manage testimonials"
 ON testimonials FOR ALL
-USING (auth.role() = 'authenticated');
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
--- Now you can add/edit/delete projects when logged in!
+-- Now you can add/edit/delete projects when logged in as the
+-- owner account above. Also disable public sign-ups in Supabase
+-- Dashboard -> Authentication -> Providers -> Email.

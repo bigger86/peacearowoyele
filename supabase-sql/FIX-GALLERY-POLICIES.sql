@@ -6,6 +6,9 @@
 -- Drop existing policies
 DROP POLICY IF EXISTS "Anyone can view gallery images" ON gallery_images;
 DROP POLICY IF EXISTS "Authenticated users can manage gallery" ON gallery_images;
+DROP POLICY IF EXISTS "Authenticated users can insert gallery images" ON gallery_images;
+DROP POLICY IF EXISTS "Authenticated users can update gallery images" ON gallery_images;
+DROP POLICY IF EXISTS "Authenticated users can delete gallery images" ON gallery_images;
 
 -- Recreate policies with correct permissions
 CREATE POLICY "Public can view all gallery images"
@@ -13,21 +16,15 @@ ON gallery_images FOR SELECT
 TO public
 USING (true);
 
-CREATE POLICY "Authenticated users can insert gallery images"
-ON gallery_images FOR INSERT
+-- Scoped to the owner's email, not every authenticated user --
+-- the anon key is public, so "TO authenticated" alone would let
+-- anyone who can sign up for this Supabase project write/delete
+-- gallery images.
+CREATE POLICY "Owner can manage gallery images"
+ON gallery_images FOR ALL
 TO authenticated
-WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can update gallery images"
-ON gallery_images FOR UPDATE
-TO authenticated
-USING (true)
-WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can delete gallery images"
-ON gallery_images FOR DELETE
-TO authenticated
-USING (true);
+USING ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com')
+WITH CHECK ((auth.jwt() ->> 'email') = 'biggathanlyf@gmail.com');
 
 -- Verify RLS is enabled
 ALTER TABLE gallery_images ENABLE ROW LEVEL SECURITY;

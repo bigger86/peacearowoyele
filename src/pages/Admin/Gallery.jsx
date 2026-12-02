@@ -15,22 +15,19 @@ function Gallery() {
     if (files.length === 0) return
 
     setUploading(true)
-
     for (const file of files) {
       const result = await uploadImage(file, title || file.name)
       if (!result.success) {
         alert(`Error uploading ${file.name}: ${result.error}`)
       }
     }
-
     setUploading(false)
     setTitle('')
-    e.target.value = '' // Reset file input
+    e.target.value = ''
   }
 
   const handleDelete = async (image) => {
     if (!confirm(`Delete "${image.title}"?`)) return
-
     const result = await deleteImage(image.id, image.image_url)
     if (!result.success) {
       alert(`Error deleting image: ${result.error}`)
@@ -43,6 +40,7 @@ function Gallery() {
         <div className="gallery-header-content">
           <h1>Image Gallery Manager</h1>
           <div className="header-actions">
+            <Link to="/admin/dashboard" className="btn-view-site">← Dashboard</Link>
             <Link to="/" className="btn-view-site">View Website</Link>
             <button onClick={signOut} className="btn-signout">Sign Out</button>
           </div>
@@ -50,7 +48,6 @@ function Gallery() {
       </header>
 
       <div className="gallery-content">
-        {/* Upload Section */}
         <div className="upload-section">
           <h2>Upload New Image</h2>
           <div className="upload-form">
@@ -63,21 +60,13 @@ function Gallery() {
               disabled={uploading}
             />
             <label className="file-upload-btn">
-              <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handleFileSelect}
-                disabled={uploading}
-                style={{ display: 'none' }}
-              />
+              <input type="file" multiple accept="image/*" onChange={handleFileSelect} disabled={uploading} style={{ display: 'none' }} />
               {uploading ? 'Uploading...' : 'Choose Images'}
             </label>
           </div>
           <p className="upload-hint">You can select multiple images at once</p>
         </div>
 
-        {/* Gallery Grid */}
         <div className="gallery-section">
           <div className="section-header">
             <h2>Gallery Images ({images.length})</h2>
@@ -97,20 +86,12 @@ function Gallery() {
                   <div className="image-wrapper">
                     <img src={image.image_url} alt={image.title} />
                     <div className="image-overlay">
-                      <button
-                        onClick={() => handleDelete(image)}
-                        className="btn-delete"
-                        title="Delete image"
-                      >
-                        Delete
-                      </button>
+                      <button onClick={() => handleDelete(image)} className="btn-delete" title="Delete image">Delete</button>
                     </div>
                   </div>
                   <div className="image-info">
                     <h3>{image.title}</h3>
-                    <p className="image-date">
-                      {new Date(image.created_at).toLocaleDateString()}
-                    </p>
+                    <p className="image-date">{new Date(image.created_at).toLocaleDateString()}</p>
                   </div>
                 </div>
               ))}

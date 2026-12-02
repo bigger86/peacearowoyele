@@ -2,6 +2,34 @@
 
 This folder contains all the SQL code needed to set up your database.
 
+## ⚠️ Already set up your database before Nov 2026?
+
+Run **`10-restrict-admin-policies-to-owner.sql`** now. The admin policies
+originally shipped in `09-create-admin-policies.sql` / `00-ALL-IN-ONE.sql`
+granted write/delete access to *any authenticated Supabase user*, not just
+you. Since the project URL and anon key are public by design, that meant
+anyone who could sign up for this Supabase project could edit or delete
+your content. The fix script re-scopes every policy to your email and is
+safe to run even if you already have data.
+
+Also run **`11-storage-bucket-policies.sql`** -- the `portfolio-images`
+storage bucket used for uploads has never had explicit RLS policies in
+this repo, so its access rules depend entirely on how it happened to be
+configured in the dashboard.
+
+## 🔁 Rebuilding the frontend (Dec 2026)?
+
+Run **`12-add-project-detail-fields.sql`** -- the rebuilt project-detail
+page needs a few extra columns (role, statement, deliverables, concept
+story, colour palette, labeled gallery images) that the original schema
+didn't have. It's purely additive -- existing tables and rows are untouched.
+
+Optionally also run **`13-seed-placeholder-projects.sql`** -- inserts two
+fully-populated placeholder projects (placehold.co images) so every
+section of the site has something real to render while actual project
+content is being prepared. Safe to skip, and safe to delete those two rows
+later from the admin panel once real projects are added.
+
 ## 🎯 Two Options
 
 ### Option 1: Run All at Once (Easiest)

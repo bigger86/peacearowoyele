@@ -5,7 +5,7 @@ import './Dashboard.css'
 
 function Dashboard() {
   const { user, signOut } = useAuth()
-  const { projects, loading } = useProjects()
+  const { projects, loading } = useProjects({ includeAll: true })
   const navigate = useNavigate()
 
   const handleSignOut = async () => {
@@ -24,14 +24,11 @@ function Dashboard() {
             <h1>Dashboard</h1>
             <p className="admin-subtitle">Welcome back, {user?.email}</p>
           </div>
-          <button onClick={handleSignOut} className="btn-signout">
-            Sign Out
-          </button>
+          <button onClick={handleSignOut} className="btn-signout">Sign Out</button>
         </div>
       </header>
 
       <div className="admin-content">
-        {/* Stats Cards */}
         <div className="admin-stats">
           <div className="stat-card">
             <div className="stat-icon">📊</div>
@@ -40,7 +37,7 @@ function Dashboard() {
               <p className="stat-number">{loading ? '...' : projects.length}</p>
             </div>
           </div>
-          
+
           <div className="stat-card stat-card-success">
             <div className="stat-icon">✅</div>
             <div className="stat-info">
@@ -58,7 +55,6 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Quick Actions */}
         <div className="admin-actions">
           <Link to="/admin/projects/new" className="btn-primary">
             <span className="btn-icon">+</span>
@@ -68,19 +64,20 @@ function Dashboard() {
             <span className="btn-icon">📁</span>
             Manage Projects
           </Link>
+          <Link to="/admin/gallery" className="btn-secondary">
+            <span className="btn-icon">🖼️</span>
+            Image Gallery
+          </Link>
           <Link to="/" className="btn-secondary">
             <span className="btn-icon">🌐</span>
             View Website
           </Link>
         </div>
 
-        {/* Recent Projects */}
         <div className="recent-projects">
           <div className="section-header">
             <h2>Recent Projects</h2>
-            <Link to="/admin/projects" className="link-view-all">
-              View All →
-            </Link>
+            <Link to="/admin/projects" className="link-view-all">View All →</Link>
           </div>
 
           {loading ? (
@@ -90,9 +87,7 @@ function Dashboard() {
               <div className="empty-icon">📦</div>
               <h3>No projects yet</h3>
               <p>Get started by adding your first project</p>
-              <Link to="/admin/projects/new" className="btn-primary">
-                Add Project
-              </Link>
+              <Link to="/admin/projects/new" className="btn-primary">Add Project</Link>
             </div>
           ) : (
             <div className="projects-list">
@@ -108,18 +103,11 @@ function Dashboard() {
                   <div className="project-info">
                     <h3>{project.title}</h3>
                     <p className="project-meta">
-                      <span className={`status-badge status-${project.status}`}>
-                        {project.status}
-                      </span>
+                      <span className={`status-badge status-${project.status}`}>{project.status}</span>
                       <span className="project-slug">/{project.slug}</span>
                     </p>
                   </div>
-                  <Link 
-                    to={`/admin/projects/${project.id}/edit`} 
-                    className="btn-edit"
-                  >
-                    Edit
-                  </Link>
+                  <Link to={`/admin/projects/${project.id}/edit`} className="btn-edit">Edit</Link>
                 </div>
               ))}
             </div>

@@ -1,0 +1,184 @@
+/* Design tokens — three themes (light / dark / oxblood), swapped via
+   data-theme on <html>. Layout tokens (gutter/max/ease) are theme-invariant. */
+
+:root {
+  --bg: #ffffff;
+  --panel: #f6f6f6;
+  --tile: #ececec;
+  --line: #e2e2e2;
+  --ink: #414141;
+  --ink-strong: #2e2e2e;
+  --soft: #6e6e6e;
+  --faint: #757575;
+  --surface: #ffffff;
+  --on-ink: #ffffff;
+  --deep: #414141;
+  --on-deep: #ffffff;
+  --step-idle: #4a4a4a;
+  --step-active: #1e1e1e;
+  --tool-grey: #d9d9d6;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --stmt-edge: #f1f1f1;
+
+  --sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Chivo Mono Variable", ui-monospace, Menlo, monospace;
+
+  --gutter: clamp(18px, 3vw, 56px);
+  --max: 1600px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --panel: #1a1a1a;
+  --tile: #242424;
+  --line: #2e2e2e;
+  --ink: #ebebe8;
+  --ink-strong: #ffffff;
+  --soft: #a3a39e;
+  --faint: #6e6e6a;
+  --surface: #1e1e1e;
+  --on-ink: #121212;
+  --deep: #1d1d1d;
+  --on-deep: #ebebe8;
+  --step-idle: #262626;
+  --step-active: #3a3a3a;
+  --tool-grey: #3a3a3a;
+  --header-bg: rgba(18, 18, 18, 0.88);
+  --stmt-edge: #1b1b1b;
+}
+
+:root[data-theme="oxblood"] {
+  --bg: #4a1418;
+  --panel: #541a1e;
+  --tile: #5e2126;
+  --line: #6a2a2f;
+  --ink: #f3e9dc;
+  --ink-strong: #fffaf2;
+  --soft: #d9c4b1;
+  --faint: #a7837a;
+  --surface: #5a1c21;
+  --on-ink: #4a1418;
+  --deep: #2f0b0e;
+  --on-deep: #f3e9dc;
+  --step-idle: #3a1013;
+  --step-active: #6e2229;
+  --tool-grey: #6a2a2f;
+  --header-bg: rgba(74, 20, 24, 0.9);
+  --stmt-edge: #3e1013;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.45;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.state-msg {
+  color: var(--faint);
+  padding: 2rem 0;
+}
+
+.state-msg--error {
+  color: #c0392b;
+}
+
+/* Shared closing CTA band, used on Home/About/Work/Contact */
+.cta-band {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.cta-band h2 {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  color: var(--ink-strong);
+}
+
+.cta-band-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cta-band-links a:not(.btn-primary) {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--faint);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.cta-band-links a:not(.btn-primary):hover {
+  color: var(--ink-strong);
+  border-color: var(--ink-strong);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  background: var(--ink-strong);
+  color: var(--on-ink);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}

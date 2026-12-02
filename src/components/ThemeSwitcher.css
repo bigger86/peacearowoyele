@@ -1,0 +1,31 @@
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.theme-switcher-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.theme-switcher-btn {
+  color: var(--faint);
+  padding: 0.25rem 0.1rem;
+  transition: color 0.3s var(--ease);
+}
+
+.theme-switcher-btn:hover {
+  color: var(--ink);
+}
+
+.theme-switcher-btn.is-active {
+  color: var(--ink-strong);
+  font-weight: 700;
+}
+
+.theme-switcher-sep {
+  color: var(--line);
+  margin: 0 0.4rem;
+}

@@ -1,0 +1,28 @@
+.split-hover {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: top;
+}
+
+.split-hover-row {
+  display: block;
+}
+
+.split-hover-row--bottom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.split-hover-char {
+  display: inline-block;
+  transition: transform 0.45s var(--ease);
+  white-space: pre;
+}
+
+.split-hover:hover .split-hover-char,
+.hover-group:hover .split-hover .split-hover-char {
+  transform: translateY(-100%);
+}

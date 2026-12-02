@@ -1,0 +1,29 @@
+.palette-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.palette-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.palette-swatch-color {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.palette-swatch-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.palette-swatch-hex {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--faint);
+  text-transform: uppercase;
+}
