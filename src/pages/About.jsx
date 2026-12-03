@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useProjects } from '../hooks/useProjects'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import { SITE_EMAIL } from '../config/site'
 import './About.css'
 
@@ -77,6 +78,7 @@ function ClusterMosaic({ projects }) {
 function About() {
   const { projects } = useProjects()
   const whatIDoRef = useRef(null)
+  const [ctaRef, ctaIn] = useRevealOnScroll()
 
   useEffect(() => {
     const items = whatIDoRef.current?.querySelectorAll('li')
@@ -173,7 +175,7 @@ function About() {
         </h2>
       </section>
 
-      <section className="cta-band">
+      <section className={`cta-band${ctaIn ? ' in' : ''}`} ref={ctaRef}>
         <h2>Let's build your brand.</h2>
         <div className="cta-band-links">
           <Link to="/contact" className="btn-primary">Start a project</Link>

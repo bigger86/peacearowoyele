@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import ThemeSwitcher from './ThemeSwitcher'
 import { SITE_NAME } from '../config/site'
@@ -6,9 +7,20 @@ import './Header.css'
 function Header() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const [navIn, setNavIn] = useState(!isHome)
+
+  useEffect(() => {
+    if (!isHome) {
+      setNavIn(true)
+      return
+    }
+    setNavIn(false)
+    const id = setTimeout(() => setNavIn(true), 700)
+    return () => clearTimeout(id)
+  }, [isHome])
 
   return (
-    <header className={`site-header ${isHome ? 'site-header--home' : ''}`}>
+    <header className={`site-header ${isHome ? 'site-header--home' : ''} ${navIn ? 'site-header--nav-in' : ''}`}>
       <div className="site-header-inner container">
         <NavLink
           to="/"

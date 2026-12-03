@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useProjects } from '../hooks/useProjects'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import { SITE_EMAIL } from '../config/site'
 import './Work.css'
 
@@ -28,6 +29,7 @@ function TypedHeading({ text }) {
 
 function Work() {
   const { projects, loading, error } = useProjects()
+  const [ctaRef, ctaIn] = useRevealOnScroll()
 
   return (
     <div className="work container">
@@ -54,7 +56,7 @@ function Work() {
         })}
       </ul>
 
-      <section className="cta-band">
+      <section className={`cta-band${ctaIn ? ' in' : ''}`} ref={ctaRef}>
         <h2>Have a brand to build?</h2>
         <div className="cta-band-links">
           <Link to="/contact" className="btn-primary">Start a project</Link>

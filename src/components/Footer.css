@@ -75,6 +75,10 @@
   color: var(--on-deep);
 }
 
+.site-footer-watermark-mask {
+  overflow: hidden;
+}
+
 .site-footer-watermark {
   font-size: clamp(4rem, 16vw, 11rem);
   font-weight: 900;
@@ -86,6 +90,19 @@
   color: var(--stmt-edge);
   padding: 0 0 0.1em;
   user-select: none;
+  transform: translateY(100%);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-footer-watermark.in {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-watermark {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 @media (max-width: 860px) {

@@ -34,6 +34,24 @@
   white-space: nowrap;
 }
 
+/* On Home, the nav fades in ~0.7s after load rather than being
+   present immediately (matches the measured intro sequence). */
+.site-header--home .site-nav {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.site-header--home.site-header--nav-in .site-nav {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header--home .site-nav {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
 .site-nav-link {
   font-family: var(--mono);
   font-size: 0.85rem;

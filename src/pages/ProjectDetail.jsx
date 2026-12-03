@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useProjectDetails } from '../hooks/useProjectDetails'
 import { useProjects } from '../hooks/useProjects'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import PaletteSwatches from '../components/PaletteSwatches'
 import ScrollGallery from '../components/ScrollGallery'
 import { SITE_EMAIL } from '../config/site'
@@ -27,6 +28,7 @@ function ProjectDetail() {
   const { slug } = useParams()
   const { project, conceptImages, galleryImages, loading, error } = useProjectDetails(slug)
   const { projects } = useProjects()
+  const [ctaRef, ctaIn] = useRevealOnScroll()
 
   if (loading) {
     return (
@@ -164,7 +166,7 @@ function ProjectDetail() {
           </Link>
         )}
 
-        <section className="cta-band">
+        <section className={`cta-band${ctaIn ? ' in' : ''}`} ref={ctaRef}>
           <h2>Have a brand to build?</h2>
           <div className="cta-band-links">
             <Link to="/contact" className="btn-primary">Start a project</Link>

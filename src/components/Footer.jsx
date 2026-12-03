@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useProjects } from '../hooks/useProjects'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import { SITE_NAME, SITE_EMAIL, SITE_ISSUE_LABEL, SOCIAL_LINKS } from '../config/site'
 import './Footer.css'
 
 function Footer() {
   const { projects } = useProjects()
   const year = new Date().getFullYear()
+  const [watermarkRef, watermarkIn] = useRevealOnScroll({ rootMargin: '0px 0px -5% 0px' })
 
   return (
     <footer className="site-footer">
@@ -53,7 +55,9 @@ function Footer() {
         <a href="#top" className="footer-back-to-top">Back to top ↑</a>
       </div>
 
-      <div className="site-footer-watermark" aria-hidden="true">{SITE_NAME}</div>
+      <div className="site-footer-watermark-mask" ref={watermarkRef}>
+        <div className={`site-footer-watermark${watermarkIn ? ' in' : ''}`} aria-hidden="true">{SITE_NAME}</div>
+      </div>
     </footer>
   )
 }

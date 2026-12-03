@@ -145,6 +145,14 @@ h4 {
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
   color: var(--on-deep);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.cta-band.in h2 {
+  opacity: 1;
+  transform: none;
 }
 
 .cta-band-links {
@@ -153,6 +161,23 @@ h4 {
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s var(--ease) 0.35s, transform 0.4s var(--ease) 0.35s;
+}
+
+.cta-band.in .cta-band-links {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-band h2,
+  .cta-band-links {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }
 
 .cta-band-links a:not(.btn-primary) {
