@@ -35,8 +35,8 @@ function Home() {
           <span>Campaigns.</span>
         </h2>
         <div className="statement-links">
-          <Link to="/about">About me</Link>
-          <Link to="/work">My work</Link>
+          <Link to="/about" className="btn-primary">About me</Link>
+          <Link to="/work" className="btn-primary">My work</Link>
         </div>
       </section>
 
@@ -45,7 +45,7 @@ function Home() {
           <div className="featured-header">
             <h2><span>Featured</span><span>work</span></h2>
             <p>Every project starts with one idea, carried all the way from the logo to the last poster.</p>
-            <Link to="/work" className="featured-all-link">All work</Link>
+            <Link to="/work" className="featured-all-link btn-primary">All work</Link>
           </div>
 
           <div className="featured-list">
@@ -61,7 +61,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="cta-band container">
+      <section className="cta-band">
         <h2>Have a brand to build?</h2>
         <div className="cta-band-links">
           <Link to="/contact" className="btn-primary">Start a project</Link>

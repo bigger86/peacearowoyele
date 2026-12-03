@@ -129,11 +129,14 @@ h4 {
   color: #c0392b;
 }
 
-/* Shared closing CTA band, used on Home/About/Work/Contact */
+/* Shared closing CTA band, used on Home/About/Work/Contact.
+   Always an inverted-dark section regardless of active theme,
+   matching the footer's --deep/--on-deep treatment. */
 .cta-band {
-  padding: clamp(3rem, 8vw, 6rem) 0;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
   text-align: center;
-  border-top: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .cta-band h2 {
@@ -141,29 +144,40 @@ h4 {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
-  color: var(--ink-strong);
+  color: var(--on-deep);
 }
 
 .cta-band-links {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
 .cta-band-links a:not(.btn-primary) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--on-deep);
   font-family: var(--mono);
   font-size: 0.9rem;
-  border-bottom: 1px solid var(--faint);
-  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .cta-band-links a:not(.btn-primary):hover {
-  color: var(--ink-strong);
-  border-color: var(--ink-strong);
+  background: var(--on-deep);
+  color: var(--deep);
 }
 
+.cta-band .btn-primary {
+  background: var(--on-deep);
+  color: var(--deep);
+}
+
+/* Solid pill button — used for primary in-flow links (About me / My
+   work / All work) as well as inside the CTA band. */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -181,4 +195,24 @@ h4 {
 .btn-primary:hover {
   transform: translateY(-2px);
   opacity: 0.9;
+}
+
+/* Circular icon button (row arrows, gallery nav, etc.) */
+.btn-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+/* Outline numeral — hollow stroke style used for row/step indices */
+.numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--faint);
+  text-stroke: 1px var(--faint);
 }

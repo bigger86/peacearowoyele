@@ -56,19 +56,19 @@ function Dashboard() {
         </div>
 
         <div className="admin-actions">
-          <Link to="/admin/projects/new" className="btn-primary">
+          <Link to="/admin/projects/new" className="admin-btn-primary">
             <span className="btn-icon">+</span>
             Add New Project
           </Link>
-          <Link to="/admin/projects" className="btn-secondary">
+          <Link to="/admin/projects" className="admin-btn-secondary">
             <span className="btn-icon">📁</span>
             Manage Projects
           </Link>
-          <Link to="/admin/gallery" className="btn-secondary">
+          <Link to="/admin/gallery" className="admin-btn-secondary">
             <span className="btn-icon">🖼️</span>
             Image Gallery
           </Link>
-          <Link to="/" className="btn-secondary">
+          <Link to="/" className="admin-btn-secondary">
             <span className="btn-icon">🌐</span>
             View Website
           </Link>
@@ -87,7 +87,7 @@ function Dashboard() {
               <div className="empty-icon">📦</div>
               <h3>No projects yet</h3>
               <p>Get started by adding your first project</p>
-              <Link to="/admin/projects/new" className="btn-primary">Add Project</Link>
+              <Link to="/admin/projects/new" className="admin-btn-primary">Add Project</Link>
             </div>
           ) : (
             <div className="projects-list">

@@ -75,20 +75,9 @@
 
 .statement-links {
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
   margin-top: 2rem;
-  font-family: var(--mono);
-  font-size: 0.9rem;
-}
-
-.statement-links a {
-  border-bottom: 1px solid var(--faint);
-  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-.statement-links a:hover {
-  color: var(--ink-strong);
-  border-color: var(--ink-strong);
+  flex-wrap: wrap;
 }
 
 .featured {
@@ -120,9 +109,7 @@
 }
 
 .featured-all-link {
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  border-bottom: 1px solid var(--faint);
+  align-self: flex-start;
 }
 
 .featured-list {

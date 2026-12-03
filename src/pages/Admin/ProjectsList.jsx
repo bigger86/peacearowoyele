@@ -28,7 +28,7 @@ function ProjectsList() {
         <Link to="/admin/dashboard" className="back-link">← Back to Dashboard</Link>
         <div className="projects-list-header-row">
           <h1>Manage Projects</h1>
-          <Link to="/admin/projects/new" className="btn-primary">
+          <Link to="/admin/projects/new" className="admin-btn-primary">
             <span className="btn-icon">+</span>
             Add New Project
           </Link>
@@ -44,7 +44,7 @@ function ProjectsList() {
           <div className="empty-state">
             <h3>No projects yet</h3>
             <p>Get started by adding your first project</p>
-            <Link to="/admin/projects/new" className="btn-primary">Add Project</Link>
+            <Link to="/admin/projects/new" className="admin-btn-primary">Add Project</Link>
           </div>
         ) : (
           <div className="projects-list">

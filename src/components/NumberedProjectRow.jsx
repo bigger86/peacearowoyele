@@ -8,7 +8,7 @@ function NumberedProjectRow({ project, index }) {
 
   return (
     <Link to={`/projects/${project.slug}`} className="numbered-row hover-group">
-      <span className="numbered-row-index">{number}</span>
+      <span className="numbered-row-index numeral-outline">{number}</span>
       <span className="numbered-row-thumb">
         {project.thumbnail_url && (
           <img src={project.thumbnail_url} alt={project.title} />
@@ -18,7 +18,7 @@ function NumberedProjectRow({ project, index }) {
         <SplitHoverText as="span" className="numbered-row-title" text={project.title} />
         <span className="numbered-row-meta">{meta}</span>
       </span>
-      <span className="numbered-row-arrow">→</span>
+      <span className="numbered-row-arrow btn-circle" aria-hidden="true">→</span>
     </Link>
   )
 }
