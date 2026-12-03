@@ -23,12 +23,63 @@ const PROCESS = [
 
 const TOOLS = ['Illustrator', 'Photoshop', 'Figma', 'InDesign', 'Procreate']
 
+function fillTo(items, count) {
+  if (items.length === 0) return []
+  const out = []
+  for (let i = 0; i < count; i += 1) out.push(items[i % items.length])
+  return out
+}
+
+function MarqueeColumn({ items, direction, duration }) {
+  const track = [...items, ...items]
+  return (
+    <div className="about-marquee-col">
+      <div
+        className={`about-marquee-track about-marquee-track--${direction}`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {track.map((p, i) => (
+          <Link to={`/projects/${p.slug}`} key={`${p.id}-${i}`} className="about-marquee-item">
+            {p.thumbnail_url ? (
+              <img src={p.thumbnail_url} alt={p.title} />
+            ) : (
+              <span className="about-marquee-placeholder" />
+            )}
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ClusterMosaic({ projects }) {
+  const clusters = fillTo(projects, 5)
+  return (
+    <div className="about-cluster-mosaic">
+      {clusters.map((p, i) => (
+        <Link to={`/projects/${p.slug}`} key={`${p.id}-${i}`} className="about-cluster">
+          {p.thumbnail_url ? (
+            <img src={p.thumbnail_url} alt={p.title} className="about-cluster-img about-cluster-img--back" />
+          ) : (
+            <span className="about-cluster-placeholder about-cluster-img--back" />
+          )}
+          {p.thumbnail_url ? (
+            <img src={p.thumbnail_url} alt="" aria-hidden="true" className="about-cluster-img about-cluster-img--front" />
+          ) : (
+            <span className="about-cluster-placeholder about-cluster-img--front" />
+          )}
+        </Link>
+      ))}
+    </div>
+  )
+}
+
 function About() {
   const { projects } = useProjects()
-  const mosaicRef = useRef(null)
+  const whatIDoRef = useRef(null)
 
   useEffect(() => {
-    const items = mosaicRef.current?.querySelectorAll('.mosaic-item')
+    const items = whatIDoRef.current?.querySelectorAll('li')
     if (!items || items.length === 0) return
 
     const ctx = gsap.context(() => {
@@ -42,15 +93,18 @@ function About() {
           ease: 'power2.out',
           stagger: 0.1,
           scrollTrigger: {
-            trigger: mosaicRef.current,
+            trigger: whatIDoRef.current,
             start: 'top 85%',
           },
         }
       )
-    }, mosaicRef)
+    }, whatIDoRef)
 
     return () => ctx.revert()
   }, [projects])
+
+  const marqueeA = fillTo(projects, 3)
+  const marqueeB = fillTo(projects.slice().reverse(), 3)
 
   return (
     <div className="about container">
@@ -69,37 +123,30 @@ function About() {
           </div>
         </div>
 
-        <div className="about-mosaic" ref={mosaicRef}>
-          {projects.slice(0, 6).map((p, i) => (
-            <Link
-              to={`/projects/${p.slug}`}
-              key={p.id}
-              className={`mosaic-item mosaic-item--${(i % 3) + 1}`}
-            >
-              {p.thumbnail_url ? (
-                <img src={p.thumbnail_url} alt={p.title} />
-              ) : (
-                <span className="mosaic-item-placeholder" />
-              )}
-              <span className="mosaic-item-label">{p.title}</span>
-            </Link>
-          ))}
-        </div>
+        {marqueeA.length > 0 && (
+          <div className="about-marquee">
+            <MarqueeColumn items={marqueeA} direction="up" duration={22} />
+            <MarqueeColumn items={marqueeB} direction="down" duration={26} />
+          </div>
+        )}
       </section>
 
-      <section className="about-section">
-        <h2>What I do</h2>
-        <ul className="about-numbered-list">
-          {WHAT_I_DO.map((item, i) => (
-            <li key={item.title}>
-              <span className="about-numbered-index">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <section className="about-section about-section--split">
+        {marqueeA.length > 0 && <ClusterMosaic projects={projects} />}
+        <div ref={whatIDoRef}>
+          <h2>What I do</h2>
+          <ul className="about-numbered-list">
+            {WHAT_I_DO.map((item, i) => (
+              <li key={item.title}>
+                <span className="about-numbered-index">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="about-section">
@@ -118,7 +165,12 @@ function About() {
 
       <section className="about-tools">
         <span className="about-tools-label">Tools</span>
-        <h2>I work in {TOOLS.join(', ')}</h2>
+        <h2>
+          <span>I work in </span>
+          {TOOLS.map((tool) => (
+            <span key={tool} className="about-tools-word">{tool}</span>
+          ))}
+        </h2>
       </section>
 
       <section className="cta-band">

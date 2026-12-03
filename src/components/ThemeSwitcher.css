@@ -29,3 +29,21 @@
   color: var(--line);
   margin: 0 0.4rem;
 }
+
+.theme-switcher-btn-short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .theme-switcher-btn-full {
+    display: none;
+  }
+
+  .theme-switcher-btn-short {
+    display: inline;
+  }
+
+  .theme-switcher-sep {
+    margin: 0 0.2rem;
+  }
+}

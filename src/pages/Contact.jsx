@@ -19,8 +19,10 @@ function Contact() {
   return (
     <div className="contact container">
       <section className="contact-hero">
-        <h1>Let's work together.</h1>
-        <p>Ready to start a project? Tell me about your brand. I reply within 48 hours.</p>
+        <div className="contact-hero-top">
+          <h1>Let's work together.</h1>
+          <p>Ready to start a project? Tell me about your brand. I reply within 48 hours.</p>
+        </div>
 
         <ul className="contact-links">
           <li>

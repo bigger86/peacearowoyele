@@ -1,21 +1,28 @@
 .contact {
-  padding-top: clamp(2rem, 6vw, 4rem);
+  padding-top: calc(76px + clamp(2rem, 6vw, 4rem));
   padding-bottom: clamp(3rem, 8vw, 5rem);
 }
 
+.contact-hero-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
 .contact-hero h1 {
-  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
   text-transform: uppercase;
   letter-spacing: -0.03em;
   color: var(--ink-strong);
-  margin-bottom: 1rem;
+  margin: 0;
 }
 
-.contact-hero > p {
-  max-width: 48ch;
+.contact-hero-top p {
   color: var(--soft);
   font-size: 1.1rem;
-  margin-bottom: 2.5rem;
+  margin: 0;
 }
 
 .contact-links {
@@ -43,13 +50,27 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   color: var(--faint);
-  width: 6rem;
+  width: 13.8rem;
   flex-shrink: 0;
 }
 
 .contact-links a {
   font-size: 1.1rem;
+  min-width: 0;
+  overflow-wrap: break-word;
   transition: opacity 0.3s var(--ease);
+}
+
+@media (max-width: 560px) {
+  .contact-links li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .contact-links span {
+    width: auto;
+  }
 }
 
 .contact-links a:hover {
@@ -62,41 +83,45 @@
 }
 
 .consultation-intro {
-  max-width: 640px;
-  margin: 0 auto clamp(3rem, 7vw, 5rem);
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 7vw, 5rem);
 }
 
 .consultation-eyebrow {
   display: block;
+  grid-column: 1 / -1;
   font-family: var(--mono);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--faint);
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .consultation-intro h2 {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+  margin: 0;
 }
 
 .consultation-intro > p {
   color: var(--soft);
+  margin: 0.4rem 0 0;
 }
 
 .consultation-price-card {
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  background: var(--panel);
-  border-radius: 12px;
-  padding: 2rem;
-  margin: 2rem 0;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 1.5rem 0;
 }
 
 .consultation-price {
@@ -109,11 +134,14 @@
   font-family: var(--mono);
   font-size: 0.85rem;
   color: var(--faint);
+  flex: 1;
 }
 
 .consultation-note {
+  grid-column: 1 / -1;
   font-size: 0.85rem;
   color: var(--faint);
+  margin: 0;
 }
 
 .consultation h3 {
@@ -128,13 +156,14 @@
   margin: 0 0 clamp(3rem, 7vw, 5rem);
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
 }
 
 .consultation-grid li {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .consultation-grid span {
@@ -197,9 +226,24 @@
   font-size: 0.9rem;
 }
 
+@media (max-width: 900px) {
+  .consultation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
-  .consultation-grid,
+  .contact-hero-top,
+  .consultation-intro,
   .consultation-bottom {
     grid-template-columns: 1fr;
+  }
+
+  .consultation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-price-card {
+    flex-wrap: wrap;
   }
 }

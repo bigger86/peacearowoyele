@@ -1,13 +1,22 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import ThemeSwitcher from './ThemeSwitcher'
 import { SITE_NAME } from '../config/site'
 import './Header.css'
 
 function Header() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${isHome ? 'site-header--home' : ''}`}>
       <div className="site-header-inner container">
-        <NavLink to="/" className="site-logo">
+        <NavLink
+          to="/"
+          className="site-logo"
+          aria-hidden={isHome}
+          tabIndex={isHome ? -1 : 0}
+          style={isHome ? { visibility: 'hidden' } : undefined}
+        >
           {SITE_NAME}
         </NavLink>
 

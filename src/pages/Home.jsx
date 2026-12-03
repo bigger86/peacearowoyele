@@ -9,21 +9,30 @@ function Home() {
   const featured = projects.filter(p => p.featured).slice(0, 6)
   const list = (featured.length > 0 ? featured : projects).slice(0, 6)
 
+  const [firstName, ...restName] = SITE_NAME.split(' ')
+  const lastName = restName.join(' ')
+
   return (
     <div className="home">
-      <section className="hero container">
+      <section className="hero">
         <div className="hero-photo" aria-hidden="true">
           <span className="hero-photo-placeholder">Photo</span>
         </div>
         <div className="hero-text">
-          <h1 className="hero-name">{SITE_NAME}</h1>
+          <h1 className="hero-name">
+            <span>{firstName}</span>
+            <span>{lastName}</span>
+          </h1>
           <p className="hero-role">{SITE_ROLE}</p>
         </div>
       </section>
 
       <section className="statement container">
         <h2 className="statement-heading">
-          <span>Logos,</span> <span>Branding,</span> <span>Packaging,</span> <span>Campaigns.</span>
+          <span>Logos,</span>
+          <span>Branding,</span>
+          <span>Packaging,</span>
+          <span>Campaigns.</span>
         </h2>
         <div className="statement-links">
           <Link to="/about">About me</Link>
@@ -32,22 +41,23 @@ function Home() {
       </section>
 
       <section className="featured container">
-        <div className="featured-header">
-          <h2>Featured work</h2>
-          <p>Every project starts with one idea, carried all the way from the logo to the last poster.</p>
-          <Link to="/work" className="featured-all-link">All work</Link>
-        </div>
+        <div className="featured-grid">
+          <div className="featured-header">
+            <h2><span>Featured</span><span>work</span></h2>
+            <p>Every project starts with one idea, carried all the way from the logo to the last poster.</p>
+            <Link to="/work" className="featured-all-link">All work</Link>
+          </div>
 
-        {loading && <p className="state-msg">Loading projects…</p>}
-        {error && <p className="state-msg state-msg--error">Error loading projects: {error}</p>}
-        {!loading && !error && list.length === 0 && (
-          <p className="state-msg">No projects published yet.</p>
-        )}
-
-        <div className="featured-list">
-          {list.map((project, i) => (
-            <NumberedProjectRow key={project.id} project={project} index={i} />
-          ))}
+          <div className="featured-list">
+            {loading && <p className="state-msg">Loading projects…</p>}
+            {error && <p className="state-msg state-msg--error">Error loading projects: {error}</p>}
+            {!loading && !error && list.length === 0 && (
+              <p className="state-msg">No projects published yet.</p>
+            )}
+            {list.map((project, i) => (
+              <NumberedProjectRow key={project.id} project={project} index={i} />
+            ))}
+          </div>
         </div>
       </section>
 
