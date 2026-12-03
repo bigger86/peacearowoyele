@@ -128,14 +128,6 @@
 .statement-heading.in span:nth-child(3) { transition-delay: 0.2s; }
 .statement-heading.in span:nth-child(4) { transition-delay: 0.3s; }
 
-.statement-heading span:nth-child(odd) {
-  color: var(--ink-strong);
-}
-
-.statement-heading span:nth-child(even) {
-  color: var(--faint);
-}
-
 .statement-links {
   display: flex;
   justify-content: center;
