@@ -4,6 +4,7 @@ import { useProjects } from '../hooks/useProjects'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import NumberedProjectRow from '../components/NumberedProjectRow'
 import { SITE_NAME, SITE_ROLE, SITE_EMAIL } from '../config/site'
+import heroPortrait from '../assets/hero-portrait.jpg'
 import './Home.css'
 
 // Strip start offsets (ms) and shared duration, from the measured spec.
@@ -100,7 +101,7 @@ function Home() {
     <div className="home">
       <section className="hero">
         <div className="hero-photo" aria-hidden="true">
-          <span className="hero-photo-placeholder">Photo</span>
+          <img src={heroPortrait} alt="" className="hero-photo-img" />
           {STRIP_STARTS.map((_, i) => (
             <span
               key={i}

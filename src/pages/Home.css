@@ -11,17 +11,13 @@
   overflow: hidden;
 }
 
-.hero-photo-placeholder {
+.hero-photo-img {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--faint);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
 }
 
 /* Five vertical masks that retract upward in a staggered staircase,
@@ -228,7 +224,7 @@
   }
 
   .hero-photo {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 5;
   }
 
   .hero-text {
