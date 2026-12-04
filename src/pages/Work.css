@@ -1,15 +1,17 @@
 .work {
   padding-top: calc(76px + clamp(2rem, 6vw, 4rem));
   text-align: center;
+  position: relative;
 }
 
 .work-heading {
-  font-size: clamp(2.75rem, 9.5vw, 8.5rem);
-  font-weight: 800;
+  font-size: clamp(2.75rem, 11vw, 9rem);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   color: var(--ink-strong);
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .work-heading-cursor {
@@ -31,6 +33,17 @@
 
 .work-list-item {
   border-top: 1px solid transparent;
+  transition: opacity 0.3s var(--ease);
+}
+
+/* Spotlight: hovering the list dims every row except the one under the
+   cursor. Pure CSS — second rule wins the specificity tie by source order. */
+.work-list:hover .work-list-item {
+  opacity: 0.35;
+}
+
+.work-list-item:hover {
+  opacity: 1;
 }
 
 .work-list-link {
@@ -61,4 +74,51 @@
 .work-list-link:hover .work-list-meta {
   opacity: 1;
   transform: translateY(0);
+}
+
+.work-preview,
+.work-preview-view {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 40;
+  transition: opacity 0.3s, scale 0.4s var(--ease);
+  scale: 0.85;
+}
+
+.work-preview {
+  width: 272px;
+  height: 340px;
+  border-radius: 10px;
+  background-color: var(--tile);
+  background-size: cover;
+  background-position: center;
+}
+
+.work-preview-view {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--ink-strong);
+  color: var(--on-ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.work-preview.in,
+.work-preview-view.in {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-preview,
+  .work-preview-view {
+    display: none;
+  }
 }

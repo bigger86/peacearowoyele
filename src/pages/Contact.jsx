@@ -27,12 +27,12 @@ function Contact() {
         <ul className="contact-links">
           <li>
             <span>Email</span>
-            <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL} ↗</a>
+            <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}<em aria-hidden="true">↗</em></a>
           </li>
           {SOCIAL_LINKS.map(link => (
             <li key={link.label}>
               <span>{link.label}</span>
-              <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+              <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<em aria-hidden="true">↗</em></a>
             </li>
           ))}
         </ul>

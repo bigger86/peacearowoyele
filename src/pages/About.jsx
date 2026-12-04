@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -23,6 +23,7 @@ const PROCESS = [
 ]
 
 const TOOLS = ['Illustrator', 'Photoshop', 'Figma', 'InDesign', 'Procreate']
+const TOOL_ROTATIONS = [-5, 5, -2, 8, -8]
 
 function fillTo(items, count) {
   if (items.length === 0) return []
@@ -75,10 +76,55 @@ function ClusterMosaic({ projects }) {
   )
 }
 
+function ProcessArrow() {
+  const [ref, inView] = useRevealOnScroll()
+  return <span ref={ref} className={`about-process-arrow${inView ? ' in' : ''}`} aria-hidden="true" />
+}
+
+// "I work in [cycling tool]" — types, holds, deletes, moves to the next tool.
+function ToolCycle() {
+  const [shown, setShown] = useState('')
+  const [cursorOn, setCursorOn] = useState(true)
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setShown(TOOLS[0])
+      setCursorOn(false)
+      return undefined
+    }
+
+    let word = 0
+    let n = 0
+    let deleting = false
+    let id
+
+    function loop() {
+      const current = TOOLS[word]
+      n += deleting ? -1 : 1
+      setShown(current.slice(0, n))
+      let wait = deleting ? 45 : 85
+      if (!deleting && n === current.length) { deleting = true; wait = 1500 }
+      else if (deleting && n === 0) { deleting = false; word = (word + 1) % TOOLS.length; wait = 300 }
+      id = setTimeout(loop, wait)
+    }
+    id = setTimeout(loop, 400)
+    return () => clearTimeout(id)
+  }, [])
+
+  return (
+    <>
+      {shown}
+      {cursorOn && <span className="about-tools-caret" aria-hidden="true" />}
+    </>
+  )
+}
+
 function About() {
   const { projects } = useProjects()
   const whatIDoRef = useRef(null)
   const [ctaRef, ctaIn] = useRevealOnScroll()
+  const [chipsRef, chipsIn] = useRevealOnScroll()
 
   useEffect(() => {
     const items = whatIDoRef.current?.querySelectorAll('li')
@@ -112,16 +158,16 @@ function About() {
     <div className="about container">
       <section className="about-intro">
         <div>
-          <h1>About me</h1>
-          <p>I'm Peace Arowoyele, a brand designer working with businesses around the world.</p>
-          <p className="about-intro-lede">
+          <p className="about-eyebrow">About me</p>
+          <p className="about-lede">I'm Peace Arowoyele, a brand designer working with businesses around the world.</p>
+          <p className="about-lede about-lede--soft">
             Every project starts with one question: what does this brand stand for?
             Once I've found it, the logo, packaging and campaigns are all built around
             it, and anything that doesn't serve it gets cut.
           </p>
           <div className="about-intro-links">
-            <Link to="/work">My work</Link>
-            <Link to="/contact">Contact me</Link>
+            <Link to="/work" className="btn-primary">My work</Link>
+            <Link to="/contact" className="btn-primary">Contact me</Link>
           </div>
         </div>
 
@@ -155,24 +201,32 @@ function About() {
         <h2>How we work together</h2>
         <div className="about-process">
           {PROCESS.map((step, i) => (
-            <div className="about-process-step" key={step.title}>
-              <span className="about-numbered-index">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-              {i < PROCESS.length - 1 && <span className="about-process-arrow">→</span>}
-            </div>
+            <Fragment key={step.title}>
+              <div className="about-process-step">
+                <span className="about-numbered-index">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+              {i < PROCESS.length - 1 && <ProcessArrow />}
+            </Fragment>
           ))}
         </div>
       </section>
 
       <section className="about-tools">
         <span className="about-tools-label">Tools</span>
-        <h2>
-          <span>I work in </span>
-          {TOOLS.map((tool) => (
-            <span key={tool} className="about-tools-word">{tool}</span>
+        <h2>I work in <ToolCycle /></h2>
+        <div ref={chipsRef} className={`about-tools-floor${chipsIn ? ' in' : ''}`}>
+          {TOOLS.map((tool, i) => (
+            <span
+              key={tool}
+              className="about-tools-chip"
+              style={{ '--rot': `${TOOL_ROTATIONS[i]}deg`, '--d': `${[0, 0.15, 0.35, 0.25, 0.45][i]}s` }}
+            >
+              {tool}
+            </span>
           ))}
-        </h2>
+        </div>
       </section>
 
       <section className={`cta-band${ctaIn ? ' in' : ''}`} ref={ctaRef}>

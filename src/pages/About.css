@@ -10,33 +10,37 @@
   padding-bottom: clamp(3rem, 8vw, 6rem);
 }
 
-.about-intro h1 {
-  font-size: clamp(2.5rem, 7vw, 4rem);
+.about-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  margin: 0 0 1.5rem;
+}
+
+.about-lede {
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   color: var(--ink-strong);
-  margin-bottom: 1.5rem;
+  max-width: 24ch;
+  margin: 0 0 1.5rem;
 }
 
-.about-intro p {
-  margin: 0 0 1.25rem;
-}
-
-.about-intro-lede {
+.about-lede--soft {
   color: var(--soft);
-  max-width: 48ch;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+  letter-spacing: normal;
+  max-width: 44ch;
 }
 
 .about-intro-links {
   display: flex;
-  gap: 2rem;
-  font-family: var(--mono);
-  font-size: 0.9rem;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-top: 1.5rem;
-}
-
-.about-intro-links a {
-  border-bottom: 1px solid var(--faint);
 }
 
 .about-marquee {
@@ -162,44 +166,73 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .about-numbered-list li {
-  display: flex;
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 6vw, 4rem) 1fr;
   gap: 1rem;
 }
 
 .about-numbered-index {
-  font-family: var(--mono);
-  font-size: 0.85rem;
+  font-weight: 200;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1;
   color: var(--faint);
   flex-shrink: 0;
 }
 
 .about-numbered-list h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
 }
 
 .about-numbered-list p {
   color: var(--soft);
   margin: 0;
+  max-width: 32ch;
 }
 
 .about-process {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr clamp(2rem, 5vw, 4rem) 1fr clamp(2rem, 5vw, 4rem) 1fr;
+  align-items: center;
 }
 
 .about-process-step {
   position: relative;
+  height: clamp(220px, 28vw, 320px);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.about-process-step:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.about-process-step .about-numbered-index {
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 400;
+  font-family: var(--mono);
+  color: var(--faint);
+  -webkit-text-stroke: 0;
 }
 
 .about-process-step h3 {
-  font-size: 1.1rem;
-  margin: 0.75rem 0 0.4rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: auto 0 0.5rem;
 }
 
 .about-process-step p {
@@ -208,7 +241,30 @@
 }
 
 .about-process-arrow {
-  display: none;
+  display: block;
+  height: 1px;
+  background: currentColor;
+  color: var(--line);
+  position: relative;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.about-process-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.about-process-arrow.in {
+  transform: scaleX(1);
 }
 
 .about-tools {
@@ -228,14 +284,82 @@
 }
 
 .about-tools h2 {
-  font-size: clamp(1.5rem, 5vw, 2.75rem);
+  font-size: clamp(1.75rem, 5.5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   color: var(--ink-strong);
+  min-height: 1.15em;
 }
 
-.about-tools-word:not(:last-child)::after {
-  content: ', ';
+.about-tools-caret {
+  display: inline-block;
+  width: 0.05em;
+  height: 0.85em;
+  background: currentColor;
+  margin-left: 0.05em;
+  vertical-align: -0.04em;
+  animation: about-tools-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes about-tools-caret-blink {
+  50% { opacity: 0; }
+}
+
+.about-tools-floor {
+  height: clamp(140px, 18vw, 210px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0 -2px;
+  margin-top: 1.5rem;
+}
+
+.about-tools-chip {
+  display: block;
+  margin: 0 -2px 3px;
+  padding: clamp(0.6rem, 1.2vw, 0.9rem) clamp(1rem, 2vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  border-radius: 9px;
+  border: 1.5px solid var(--ink-strong);
+  background: var(--ink-strong);
+  color: var(--on-ink);
+  opacity: 0;
+  transform: translateY(-420px) rotate(0);
+}
+
+.about-tools-chip:nth-child(3) {
+  background: var(--panel);
+  color: var(--ink-strong);
+  border-color: transparent;
+}
+
+.about-tools-floor.in .about-tools-chip {
+  animation: about-tools-drop 0.9s cubic-bezier(0.5, 0, 0.8, 0.4) var(--d) forwards;
+}
+
+@keyframes about-tools-drop {
+  0% { opacity: 1; transform: translateY(-420px) rotate(0); }
+  65% { opacity: 1; transform: translateY(0) rotate(var(--rot)); }
+  80% { opacity: 1; transform: translateY(-18px) rotate(calc(var(--rot) * 0.7)); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--rot)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tools-caret {
+    animation: none;
+  }
+
+  .about-tools-chip {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .about-consultation-link {
@@ -243,13 +367,13 @@
   margin-top: 2rem;
   font-family: var(--mono);
   font-size: 0.9rem;
-  color: var(--soft);
-  border-bottom: 1px solid var(--line);
+  color: var(--on-deep);
+  opacity: 0.75;
+  border-bottom: 1px solid currentColor;
 }
 
 .about-consultation-link:hover {
-  color: var(--ink-strong);
-  border-color: var(--ink-strong);
+  opacity: 1;
 }
 
 @media (max-width: 900px) {
@@ -274,5 +398,19 @@
   .about-numbered-list,
   .about-process {
     grid-template-columns: 1fr;
+  }
+
+  .about-process-arrow {
+    display: none;
+  }
+
+  .about-process-step {
+    height: auto;
+    min-height: 200px;
+  }
+
+  .about-tools-floor {
+    height: auto;
+    padding: 1rem 0;
   }
 }
